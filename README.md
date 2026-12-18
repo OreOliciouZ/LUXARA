@@ -8,7 +8,7 @@ Welcome to **LUXARA**, a powerful, multi-purpose Discord bot designed to bring y
 
 ## ✨ Features at a Glance
 
-- **📅 Event Scheduler:** Create interactive events with RSVP buttons, capacity limits & automatic waitlists, built-in & custom server templates, multi-role pings, DM/thread reminders, cancel DM alerts, recurring schedules, and Discord Native Server Event syncing.
+- **📅 Interactive Event Scheduler:** Schedule events with RSVP buttons, capacity limits & automatic waitlists, built-in & custom server templates, Host/Moderation/Target role display, DM/thread reminders, cancel DM notifications, recurring schedules, and Discord Native Server Event syncing.
 - **🕒 Dynamic Discord Timestamps:** Generate copy-pasteable Discord timestamps from relative durations (`2h`, `30m`) or exact dates/times with timezone support.
 - **🌍 Seamless Translation:** Auto-translate live chat in specific channels or let users translate any message instantly by reacting with a country flag! Built-in spam protection and auto-delete timers keep your chats clean.
 - **💸 Deep Economy System:** Earn, save, trade, and compete on leaderboards.
@@ -80,7 +80,7 @@ Organize community events and share dynamic times across all timezones:
    ```bash
    /event config
    ```
-   - Restrict event creation to specific roles (or allow everyone), set a default channel, and toggle **Discord Native Event Sync**.
+   - Set **Allowed Creator Roles**, **Moderation / Manager Roles** (displayed under Host and able to manage events), **Default Channel**, a custom **Target Role Label** (e.g., `Players`, `Team`, `Members`), and toggle **Discord Native Event Sync**.
 
 2. **Create Custom RSVP Templates (Admins, Optional):**
    ```bash
@@ -98,7 +98,7 @@ Organize community events and share dynamic times across all timezones:
    /event create
    ```
    - Fill out the popup form (Title, Start Time like `25.12.2026 20:30` or `2h`, optional Duration, Max Attendees, and Description).
-   - Pick a **Channel**, **Multiple Ping Roles**, **RSVP Template**, **Reminder**, **Repeat Schedule**, and **Auto-Thread**, then click **🚀 Publish Event**.
+   - Pick a **Channel**, optional **Target Roles** (displayed cleanly under Moderation without pinging), **RSVP Template**, **Reminder**, **Repeat Schedule**, and **Auto-Thread**, then click **🚀 Publish Event**.
 
 5. **Generate Copy-Paste Timestamps for Announcements:**
    ```bash
