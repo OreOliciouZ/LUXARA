@@ -8,7 +8,7 @@ Welcome to **LUXARA**, a powerful, multi-purpose Discord bot designed to bring y
 
 ## ✨ Features at a Glance
 
-- **📅 Apollo-Style Event Scheduler:** Create interactive events with RSVP buttons, capacity limits & automatic waitlists, built-in & custom server templates, multi-role pings, DM/thread reminders, cancel DM alerts, recurring schedules, and Discord Native Server Event syncing.
+- **📅 Event Scheduler:** Create interactive events with RSVP buttons, capacity limits & automatic waitlists, built-in & custom server templates, multi-role pings, DM/thread reminders, cancel DM alerts, recurring schedules, and Discord Native Server Event syncing.
 - **🕒 Dynamic Discord Timestamps:** Generate copy-pasteable Discord timestamps from relative durations (`2h`, `30m`) or exact dates/times with timezone support.
 - **🌍 Seamless Translation:** Auto-translate live chat in specific channels or let users translate any message instantly by reacting with a country flag! Built-in spam protection and auto-delete timers keep your chats clean.
 - **💸 Deep Economy System:** Earn, save, trade, and compete on leaderboards.
