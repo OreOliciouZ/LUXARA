@@ -8,6 +8,8 @@ Welcome to **LUXARA**, a powerful, multi-purpose Discord bot designed to bring y
 
 ## ✨ Features at a Glance
 
+- **📅 Apollo-Style Event Scheduler:** Create interactive events with RSVP buttons, capacity limits & automatic waitlists, built-in & custom server templates, multi-role pings, DM/thread reminders, cancel DM alerts, recurring schedules, and Discord Native Server Event syncing.
+- **🕒 Dynamic Discord Timestamps:** Generate copy-pasteable Discord timestamps from relative durations (`2h`, `30m`) or exact dates/times with timezone support.
 - **🌍 Seamless Translation:** Auto-translate live chat in specific channels or let users translate any message instantly by reacting with a country flag! Built-in spam protection and auto-delete timers keep your chats clean.
 - **💸 Deep Economy System:** Earn, save, trade, and compete on leaderboards.
 - **🛍️ Rotating Item Shop:** Weekly and permanent items with passive or active effects.
@@ -67,6 +69,45 @@ Set up automatic and reaction-based translations:
    /translate-config remove-after seconds:60
    ```
    *(Translated messages will automatically delete themselves after the set time).*
+
+---
+
+## 📅 Event Scheduler & Timestamps Quick Start
+
+Organize community events and share dynamic times across all timezones:
+
+1. **Configure Server Event Settings (Admins, Optional):**
+   ```bash
+   /event config
+   ```
+   - Restrict event creation to specific roles (or allow everyone), set a default channel, and toggle **Discord Native Event Sync**.
+
+2. **Create Custom RSVP Templates (Admins, Optional):**
+   ```bash
+   /event template create
+   ```
+   - Build reusable button presets (e.g., `🛡️ | Tank | yes`, `💚 | Healer | yes`, `❌ | Out | no`).
+
+3. **Set Your Timezone (Optional — defaults to CET / UTC+1):**
+   ```bash
+   /event timezone offset:CET scope:Personal
+   ```
+
+4. **Create an Event:**
+   ```bash
+   /event create
+   ```
+   - Fill out the popup form (Title, Start Time like `25.12.2026 20:30` or `2h`, optional Duration, Max Attendees, and Description).
+   - Pick a **Channel**, **Multiple Ping Roles**, **RSVP Template**, **Reminder**, **Repeat Schedule**, and **Auto-Thread**, then click **🚀 Publish Event**.
+
+5. **Generate Copy-Paste Timestamps for Announcements:**
+   ```bash
+   /timestamp in duration:2h
+   ```
+   or for an exact date/time:
+   ```bash
+   /timestamp exact time:25.12.2026 20:30
+   ```
 
 ---
 
@@ -135,11 +176,13 @@ Set up automatic and reaction-based translations:
 | `/automod` | Manage AutoMod rules | See subcommands | Manage Guild |
 | `/config-events` | Setup welcome/goodbye messages | `/config-events <welcome/goodbye> <set/disable>` | Administrator |
 | `/config-logs` | Set mod log channel | `/config-logs <set-channel/disable>` | Administrator |
+| `/event` | Schedule & manage interactive events | `/event <create/list/cancel/timezone/config/template>` | None (Admin for `config`/`template`) |
 | `/help` | Show all commands | `/help` | None |
 | `/poll` | Create a poll | `/poll <topic> <option1> <option2>...` | Manage Messages |
 | `/say` | Make the bot say something | `/say <message> [channel]` | Manage Messages |
 | `/serverinfo` | Show server info | `/serverinfo` | None |
 | `/ticket-setup` | Configure ticket system | `/ticket-setup <config/panel>` | Administrator |
+| `/timestamp` | Generate dynamic Discord timestamps | `/timestamp <in/exact> <duration/time> [timezone]` | None |
 | `/translate-config` | Setup auto & reaction translation | `/translate-config <subcommand>` | Manage Guild |
 | `/userinfo` | Show user info | `/userinfo [user]` | None |
 
