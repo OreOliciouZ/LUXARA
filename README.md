@@ -1,6 +1,6 @@
 # LUXARA - A Feature-Rich Discord Bot
 
-Welcome to **LUXARA**, a powerful, multi-purpose Discord bot designed to bring your server to life with a comprehensive economy, robust moderation, and engaging entertainment features. Built with modern discord.js and a robust database, LUXARA provides a polished and seamless experience for both administrators and community members.
+Welcome to **LUXARA**, a powerful, multi-purpose Discord bot designed to bring your server to life with a comprehensive economy, robust moderation, dynamic temporary voice channels, and engaging community features. Built with modern discord.js and a robust database, LUXARA provides a polished and seamless experience for both administrators and community members.
 
 [**➕ Invite LUXARA**](https://discord.com/api/oauth2/authorize?client_id=967589433828311080&permissions=8&scope=bot%20applications.commands) • [**💬 Join Support Server**](https://discord.gg/asRaJG9zCc)
 
@@ -8,6 +8,7 @@ Welcome to **LUXARA**, a powerful, multi-purpose Discord bot designed to bring y
 
 ## ✨ Features at a Glance
 
+- **🔊 Dynamic Temporary Voice Channels:** Join-to-Create voice channels with an interactive 15-button interface panel, persistent user preferences, Knock/Waiting Mode, trust/block management, and automatic cleanup.
 - **📅 Interactive Event Scheduler:** Schedule events with RSVP buttons, capacity limits & automatic waitlists, built-in & custom server templates, Host/Moderation/Target role display, DM/thread reminders, cancel DM notifications, recurring schedules, and Discord Native Server Event syncing.
 - **🕒 Dynamic Discord Timestamps:** Generate copy-pasteable Discord timestamps from relative durations (`2h`, `30m`) or exact dates/times with timezone support.
 - **🌍 Seamless Translation:** Auto-translate live chat in specific channels or let users translate any message instantly by reacting with a country flag! Built-in spam protection and auto-delete timers keep your chats clean.
@@ -16,6 +17,35 @@ Welcome to **LUXARA**, a powerful, multi-purpose Discord bot designed to bring y
 - **🎮 Fun Mini-Games:** Blackjack, Coinflip, Slots, and more.
 - **🛡️ Powerful Moderation Tools:** Ban, mute, warn, purge, and full logging.
 - **⚙️ Server Utilities:** AutoMod control, welcome messages, tickets, polls, announcements.
+
+---
+
+## 🔊 Temporary Voice Channels Quick Start
+
+Set up automated temporary voice channels and an interactive control panel:
+
+1. **Automatic One-Command Setup:**
+   ```bash
+   /voice-setup auto
+   ```
+   *(Automatically generates the voice category, the Join-to-Create hub channel, and the locked `#voice-interface` channel with the 15-button control grid).*
+
+2. **Custom Channel Setup (Optional):**
+   ```bash
+   /voice-setup config creator-channel:#join-to-create category:Category interface-channel:#voice-controls
+   ```
+
+3. **Room Controls for Users:**
+   - Joining the **`➕ Join to Create`** channel instantly creates a private voice channel and moves the user into it.
+   - Channel owners can manage their room via the buttons in the interface channel or with `/voice` commands (`/voice name`, `/voice limit`, `/voice lock`, `/voice unlock`, `/voice transfer`, etc.).
+   - Users not currently in a room can request entry to locked rooms using `/voice knock` or the interface's **Waiting** button.
+   - When everyone leaves a temporary voice channel, it is automatically deleted.
+
+4. **One-Command Removal:**
+   ```bash
+   /voice-setup disable delete-channels:True
+   ```
+   *(Disables the system and removes the Join-to-Create channel, interface channel, active temp rooms, and category).*
 
 ---
 
@@ -116,6 +146,23 @@ Organize community events and share dynamic times across all timezones:
 > **Legend:**  
 > `<argument>` = Required • `[argument]` = Optional  
 > 🛠 = Admin/Mod only • 🧪 = Developer only  
+
+---
+
+### 🔊 Voice Channels
+
+| Command | Description | Usage | Required Permission |
+|--------|-------------|-------|---------------------|
+| `/voice claim` | Claim ownership of an empty temporary voice channel | `/voice claim` | None |
+| `/voice delete` | Delete your current temporary voice channel | `/voice delete` | Channel Owner / Admin |
+| `/voice knock` | Request to join a room with Knock Mode active | `/voice knock` | None |
+| `/voice limit` | Set max users allowed in your temporary channel | `/voice limit <0-99>` | Channel Owner / Admin |
+| `/voice lock` | Lock your temporary channel so only trusted users can join | `/voice lock` | Channel Owner / Admin |
+| `/voice name` | Rename your temporary voice channel | `/voice name <name>` | Channel Owner / Admin |
+| `/voice reset-preset` | Reset your saved room name, limit, and trusted users | `/voice reset-preset` | None |
+| `/voice transfer` | Transfer room ownership to another user inside | `/voice transfer <user>` | Channel Owner / Admin |
+| `/voice unlock` | Unlock your temporary voice channel | `/voice unlock` | Channel Owner / Admin |
+| `/voice-setup` | Setup or disable the temporary voice system | `/voice-setup <auto/config/panel/disable>` | Administrator 🛠 |
 
 ---
 
