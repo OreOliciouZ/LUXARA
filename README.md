@@ -1,6 +1,6 @@
 # LUXARA - A Feature-Rich Discord Bot
 
-Welcome to **LUXARA**, a powerful, multi-purpose Discord bot designed to bring your server to life with a comprehensive economy, robust moderation, dynamic temporary voice channels, and engaging community features. Built with modern discord.js and a robust database, LUXARA provides a polished and seamless experience for both administrators and community members.
+Welcome to **LUXARA**, a powerful, multi-purpose Discord bot designed to bring your server to life with a comprehensive economy, robust moderation, dynamic temporary voice channels, an interactive music player, and engaging community features. Built with modern discord.js and a robust database, LUXARA provides a polished and seamless experience for both administrators and community members.
 
 [**➕ Invite LUXARA**](https://discord.com/api/oauth2/authorize?client_id=967589433828311080&permissions=8&scope=bot%20applications.commands) • [**💬 Join Support Server**](https://discord.gg/asRaJG9zCc)
 
@@ -8,6 +8,7 @@ Welcome to **LUXARA**, a powerful, multi-purpose Discord bot designed to bring y
 
 ## ✨ Features at a Glance
 
+- **🎵 Interactive Music Player:** Stream audio from YouTube, Spotify, SoundCloud, and direct links with a live updating player panel, dedicated song-request channel, 10-button controller, loop/shuffle/volume controls, and admin-only 24/7 mode.
 - **🔊 Dynamic Temporary Voice Channels:** Join-to-Create voice channels with an interactive 15-button interface panel, persistent user preferences, Knock/Waiting Mode, trust/block management, and automatic cleanup.
 - **📅 Interactive Event Scheduler:** Schedule events with RSVP buttons, capacity limits & automatic waitlists, built-in & custom server templates, Host/Moderation/Target role display, DM/thread reminders, cancel DM notifications, recurring schedules, and Discord Native Server Event syncing.
 - **🕒 Dynamic Discord Timestamps:** Generate copy-pasteable Discord timestamps from relative durations (`2h`, `30m`) or exact dates/times with timezone support.
@@ -17,6 +18,33 @@ Welcome to **LUXARA**, a powerful, multi-purpose Discord bot designed to bring y
 - **🎮 Fun Mini-Games:** Blackjack, Coinflip, Slots, and more.
 - **🛡️ Powerful Moderation Tools:** Ban, mute, warn, purge, and full logging.
 - **⚙️ Server Utilities:** AutoMod control, welcome messages, tickets, polls, announcements.
+
+---
+
+## 🎵 Music Player Quick Start
+
+Set up a live Music Player panel and dedicated song-request channel:
+
+1. **Automatic One-Command Setup:**
+   ```bash
+   /music-setup auto
+   ```
+   *(Automatically creates the Music category, a locked `#🎵-music-panel` with the live 10-button player card, and `#🎶-music-requests` for song requests).*
+
+2. **Custom Channel Setup (Optional):**
+   ```bash
+   /music-setup config panel-channel:#music-panel request-channel:#music-requests
+   ```
+
+3. **Playing & Controlling Music:**
+   - Join a voice channel and type any **song name** or **URL** (YouTube, Spotify, SoundCloud, or direct link) in `#🎶-music-requests`, click **Add Song**, or run `/music play`.
+   - Use the live panel buttons to control **Previous**, **Play/Pause**, **Skip**, **Stop**, **Add Song**, **Loop**, **Shuffle**, **Volume**, **Queue**, and **24/7 Mode** *(Administrators only)*.
+
+4. **One-Command Removal:**
+   ```bash
+   /music-setup disable delete-channels:True
+   ```
+   *(Stops any active player and removes the panel channel, request channel, and category).*
 
 ---
 
@@ -146,6 +174,24 @@ Organize community events and share dynamic times across all timezones:
 > **Legend:**  
 > `<argument>` = Required • `[argument]` = Optional  
 > 🛠 = Admin/Mod only • 🧪 = Developer only  
+
+---
+
+### 🎵 Music
+
+| Command | Description | Usage | Required Permission |
+|--------|-------------|-------|---------------------|
+| `/music loop` | Set loop mode (Off / Track / Queue) | `/music loop <mode>` | None |
+| `/music nowplaying` | Show currently playing track & progress bar | `/music nowplaying` | None |
+| `/music pause` | Pause or resume playback | `/music pause` | None |
+| `/music play` | Play a song or playlist | `/music play <query>` | None |
+| `/music previous` | Play the previous track | `/music previous` | None |
+| `/music queue` | View upcoming songs in the queue | `/music queue` | None |
+| `/music shuffle` | Shuffle upcoming songs in the queue | `/music shuffle` | None |
+| `/music skip` | Skip the current song | `/music skip` | None |
+| `/music stop` | Stop playback and clear the queue | `/music stop` | None |
+| `/music volume` | Set playback volume (1-100) | `/music volume <level>` | None |
+| `/music-setup` | Setup or disable the music channels & panel | `/music-setup <auto/config/panel/disable>` | Administrator 🛠 |
 
 ---
 
